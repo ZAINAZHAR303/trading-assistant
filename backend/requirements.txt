@@ -1,0 +1,10 @@
+numpy 
+pandas 
+yfinance 
+ta 
+gymnasium 
+stable-baselines3 
+fastapi 
+uvicorn 
+python-dotenv 
+openai
