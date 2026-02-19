@@ -30,14 +30,29 @@ The system demonstrates how decision intelligence and natural language reasoning
 
 🧪 Research-oriented modular architecture
 
-🖼️ System Preview
-🔹 Main Dashboard
+## 🖼️ System Preview
 
-🔹 Candlestick + Trade Markers
+### 🔹 Main Dashboard
 
-🔹 Agent Decision Panel
+![Dashboard](./screenshots/dashboard.png)
 
-🔹 LLM Reasoning Output
+---
+
+### 🔹 Candlestick + Trade Markers
+
+![Candles](./screenshots/candles.png)
+
+---
+
+### 🔹 Agent Decision Panel
+
+![Decision](./screenshots/decision.png)
+
+---
+
+### 🔹 LLM Reasoning Output
+
+![Reasoning](./screenshots/reasoning.png)
 
 🏗️ Architecture
 Market Data (BTC-USD)
