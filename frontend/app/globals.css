@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Core surfaces */
+  --color-background: hsl(220 30% 5%);
+  --color-foreground: hsl(210 40% 95%);
+  --color-card: hsl(220 25% 8%);
+  --color-card-foreground: hsl(210 40% 95%);
+  --color-popover: hsl(220 25% 8%);
+  --color-popover-foreground: hsl(210 40% 95%);
+
+  /* Brand: electric cyan */
+  --color-primary: hsl(185 100% 50%);
+  --color-primary-foreground: hsl(220 30% 5%);
+
+  /* Secondary surfaces */
+  --color-secondary: hsl(220 20% 12%);
+  --color-secondary-foreground: hsl(210 30% 75%);
+  --color-muted: hsl(220 20% 12%);
+  --color-muted-foreground: hsl(210 20% 50%);
+  --color-accent: hsl(185 100% 50%);
+  --color-accent-foreground: hsl(220 30% 5%);
+  --color-destructive: hsl(0 85% 60%);
+  --color-destructive-foreground: hsl(210 40% 98%);
+  --color-border: hsl(220 20% 14%);
+  --color-input: hsl(220 20% 12%);
+  --color-ring: hsl(185 100% 50%);
+
+  /* Trading-specific tokens */
+  --color-bull: hsl(142 76% 45%);
+  --color-bull-foreground: hsl(142 100% 95%);
+  --color-bear: hsl(0 85% 55%);
+  --color-bear-foreground: hsl(0 100% 95%);
+  --color-hold: hsl(45 95% 55%);
+  --color-hold-foreground: hsl(45 100% 10%);
+  --color-panel: hsl(220 25% 9%);
+  --color-number-color: hsl(185 80% 70%);
+
+  /* Fonts */
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Radius */
+  --radius: 0.75rem;
+}
+body {
+  background-color: hsl(220 30% 5%);
+  color: hsl(210 40% 95%);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 20px hsl(185 100% 50% / 0.25), 0 0 60px hsl(185 100% 50% / 0.1);
+}
+.glow-bull {
+  box-shadow: 0 0 20px hsl(142 76% 45% / 0.3), 0 0 60px hsl(142 76% 45% / 0.1);
+}
+.glow-bear {
+  box-shadow: 0 0 20px hsl(0 85% 55% / 0.3), 0 0 60px hsl(0 85% 55% / 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(185 100% 50%), hsl(185 80% 80%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-bull {
+  background: linear-gradient(135deg, hsl(142 76% 45%), hsl(160 80% 70%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-bear {
+  background: linear-gradient(135deg, hsl(0 85% 55%), hsl(20 90% 70%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Panel styles */
+.trading-panel {
+  background: hsl(220 25% 9%);
+  border: 1px solid hsl(220 20% 16%);
+  border-radius: 0.75rem;
+}
+.trading-panel-highlight {
+  background: hsl(220 25% 9%);
+  border: 1px solid hsl(185 100% 50% / 0.3);
+  border-radius: 0.75rem;
+}
+
+/* Grid background */
+.grid-bg {
+  background-image: 
+    linear-gradient(hsl(220 20% 16%) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(220 20% 16%) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scanline effect */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    hsl(220 30% 5% / 0.03) 2px,
+    hsl(220 30% 5% / 0.03) 4px
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Keyframes */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px hsl(185 100% 50% / 0.6); }
+  50% { opacity: 0.7; box-shadow: 0 0 20px hsl(185 100% 50% / 0.9), 0 0 40px hsl(185 100% 50% / 0.4); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes border-pulse {
+  0%, 100% { border-color: hsl(185 100% 50% / 0.3); }
+  50% { border-color: hsl(185 100% 50% / 0.8); }
+}
+
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-pulse-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
+.animate-slide-up { animation: slide-up 0.5s ease-out forwards; }
+.animate-fade-in { animation: fade-in 0.4s ease-out forwards; }
+.animate-ticker { animation: ticker-scroll 20s linear infinite; }
+.animate-border-pulse { animation: border-pulse 2s ease-in-out infinite; }
